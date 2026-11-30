@@ -31,5 +31,37 @@ namespace KatalogOkienkowy
 
 
         }
+        private void aktualizujStatystyki()
+        {
+            EtykietaLiczby.Text = products.ToString();
+            EtykietaMagazynu.Text = $"{Product.ObliczWartoscMagazynu(products):F2} zł";
+        }
+
+        private void ButtonZamknij_Click(object sender, RoutedEventArgs e)
+        {
+            Close();
+        }
+        private void ButtonUsun_Click(object sender, RoutedEventArgs e)
+        {
+            products.RemoveAt(products.Count - 1);
+            aktualizujStatystyki();
+
+        }
+        private void ZamykanieOkna(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            MessageBox.Show("Zamknąć katalog?", "Zamykanie", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            {
+                 // Anuluj zamknięcie okna
+            }
+
+
+
+
+
+        }
+
+
     }
 }
+    
+
