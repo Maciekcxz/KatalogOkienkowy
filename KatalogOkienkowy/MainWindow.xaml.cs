@@ -31,37 +31,64 @@ namespace KatalogOkienkowy
 
 
         }
-        private void aktualizujStatystyki()
+        private void AktualizujStatystyki()
         {
-            EtykietaLiczby.Text = products.ToString();
-            EtykietaMagazynu.Text = $"{Product.ObliczWartoscMagazynu(products):F2} zł";
+            EtykietaLiczby.Text = products.Count.ToString();
+            EtykietaMagazynu.Text = $"{Product.ObliczWartoscMagazynu(products):f2} zł";
+            ButtonUsun.IsEnabled = products.Count > 0;
         }
-
-        private void ButtonZamknij_Click(object sender, RoutedEventArgs e)
+        private void ZamknijOkno(object sender, RoutedEventArgs e)
         {
             Close();
         }
-        private void ButtonUsun_Click(object sender, RoutedEventArgs e)
-        {
-            products.RemoveAt(products.Count - 1);
-            aktualizujStatystyki();
 
-        }
-        private void ZamykanieOkna(object sender, System.ComponentModel.CancelEventArgs e)
+        private void UsunProdukt(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Zamknąć katalog?", "Zamykanie", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            // Sprawdzamy, czy lista jest pusta
+            if (products.Count == 0)
             {
-                 // Anuluj zamknięcie okna
+                MessageBox.Show("Nie ma produktów do usunięcia!",
+                                "Informacja",
+                                MessageBoxButton.OK,
+                                MessageBoxImage.Information);
+                return;
             }
 
+            // Pobieramy ostatni produkt z listy
+            Product produkt = products[products.Count - 1];
 
+            // Pytamy, czy na pewno usunąć produkt
+            MessageBoxResult wynik = MessageBox.Show(
+                $"Czy na pewno usunąć produkt: {produkt.Nazwa}?",
+                "Usuwanie produktu",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
 
-
-
+            if (wynik == MessageBoxResult.Yes)
+            {
+                products.RemoveAt(products.Count - 1);
+                AktualizujStatystyki();
+                ButtonUsun.IsEnabled = products.Count > 0;
+            }
         }
 
 
+        private void ZamykanieOkna(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            // to tylko wyświetli okienko ale nie zrobi nic z informacją zwrotną
+            //MessageBox.Show("Zamknąć katalog?", "Zamykanie", MessageBoxButton.YesNo, MessageBoxImage.Question);
+            //to samo ale odbieramy wynik
+            MessageBoxResult result = MessageBox.Show("Zamknąć katalog?",
+                                                    "Zamykanie",
+                                                    MessageBoxButton.YesNo,
+                                                    MessageBoxImage.Question);
+            //jeśli kliknięto "Nie" to anulujemy zamykanie okna
+            if (result == MessageBoxResult.No)
+            {
+                e.Cancel = true; //zdarzenie zamykania okna zostaje anulowane
+            }
+        }
     }
 }
-    
+
 
