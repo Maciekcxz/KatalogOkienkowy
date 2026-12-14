@@ -142,14 +142,18 @@ namespace KatalogOkienkowy
             produkt.Dostepny = CheckBoxDostepny.IsChecked == true;
             products.Add(produkt);
             AktualizujStatystyki();
+            WyczyscFormularz();
+        }
 
-            TextBoxNazwaProduktu.Clear();
-            TextBoxCenaProduktu.Clear();
-            TextBoxIloscProduktu.Clear();
+        private void WyczyscFormularz()
+        {
+            TextBoxNazwaProduktu.Text = string.Empty;
+            TextBoxCenaProduktu.Text = string.Empty;
+            TextBoxIloscProduktu.Text = string.Empty;
             ComboBoxKategoria.SelectedIndex = -1;
             CheckBoxDostepny.IsChecked = false;
-            SprawdzDaneProduktu();
-            GenerujPodglad();
+            EtykietaPodglad.Text = string.Empty;
+            TextBoxNazwaProduktu.Focus();
         }
 
         private void ZamykanieOkna(object sender, System.ComponentModel.CancelEventArgs e)
@@ -165,9 +169,7 @@ namespace KatalogOkienkowy
             if (result == MessageBoxResult.No)
             {
                 e.Cancel = true; //zdarzenie zamykania okna zostaje anulowane
-
-
             }
         }
-}
+    }
 }
