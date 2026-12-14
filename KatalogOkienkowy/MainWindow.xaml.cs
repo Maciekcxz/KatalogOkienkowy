@@ -28,6 +28,8 @@ namespace KatalogOkienkowy
 
             EtykietaMagazynu.Text =
       $"{Product.ObliczWartoscMagazynu(products):F2} zł";
+            ButtonDodaj.IsEnabled = false;
+            GenerujPodglad();
 
 
         }
@@ -73,6 +75,83 @@ namespace KatalogOkienkowy
         }
 
 
+        private void NowyProduktZmianaKategorii(object sender, SelectionChangedEventArgs e)
+        {
+            SprawdzDaneProduktu();
+            GenerujPodglad();
+        }
+
+        private void ZmianaDostepnosci(object sender, RoutedEventArgs e)
+        {
+            CheckBoxDostepny.Content = CheckBoxDostepny.IsChecked == true ? "Tak" : "Nie";
+            GenerujPodglad();
+        }
+
+        private void ZmianaTekstu(object sender, TextChangedEventArgs e)
+        {
+            SprawdzDaneProduktu();
+            GenerujPodglad();
+        }
+
+        private bool SprawdzDaneProduktu()
+        {
+            bool poprawnaNazwa = !string.IsNullOrWhiteSpace(TextBoxNazwaProduktu.Text);
+            bool poprawnaCena = double.TryParse(TextBoxCenaProduktu.Text, out double cena) &&
+                                double.IsFinite(cena) && cena >= 0;
+            bool poprawnaIlosc = int.TryParse(TextBoxIloscProduktu.Text, out int ilosc) && ilosc >= 0;
+
+            TextBoxNazwaProduktu.Background = poprawnaNazwa ? System.Windows.Media.Brushes.White : System.Windows.Media.Brushes.MistyRose;
+            TextBoxCenaProduktu.Background = poprawnaCena ? System.Windows.Media.Brushes.White : System.Windows.Media.Brushes.MistyRose;
+            TextBoxIloscProduktu.Background = poprawnaIlosc ? System.Windows.Media.Brushes.White : System.Windows.Media.Brushes.MistyRose;
+
+            bool poprawnaKategoria = ComboBoxKategoria.SelectedItem is ComboBoxItem;
+            ButtonDodaj.IsEnabled = poprawnaNazwa && poprawnaCena && poprawnaIlosc && poprawnaKategoria;
+            return ButtonDodaj.IsEnabled;
+        }
+
+        private void GenerujPodglad()
+        {
+            string kategoria = (ComboBoxKategoria.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "Brak";
+            string dostepnosc = CheckBoxDostepny.IsChecked == true ? "Tak" : "Nie";
+
+            EtykietaPodglad.Text =
+                $"Nazwa: {TextBoxNazwaProduktu.Text},\n" +
+                $"Cena: {TextBoxCenaProduktu.Text},\n" +
+                $"Ilość: {TextBoxIloscProduktu.Text},\n" +
+                $"Kategoria: {kategoria},\n" +
+                $"Dostępny: {dostepnosc}";
+        }
+
+        private void DodajProdukt(object sender, RoutedEventArgs e)
+        {
+            if (!SprawdzDaneProduktu())
+            {
+                MessageBox.Show("Uzupełnij poprawnie wszystkie pola produktu.",
+                                "Nieprawidłowe dane",
+                                MessageBoxButton.OK,
+                                MessageBoxImage.Warning);
+                return;
+            }
+
+            ComboBoxItem wybranaKategoria = (ComboBoxItem)ComboBoxKategoria.SelectedItem;
+            Product produkt = new Product(
+                TextBoxNazwaProduktu.Text.Trim(),
+                double.Parse(TextBoxCenaProduktu.Text),
+                wybranaKategoria.Content.ToString() ?? "Brak kategorii",
+                int.Parse(TextBoxIloscProduktu.Text));
+            produkt.Dostepny = CheckBoxDostepny.IsChecked == true;
+            products.Add(produkt);
+            AktualizujStatystyki();
+
+            TextBoxNazwaProduktu.Clear();
+            TextBoxCenaProduktu.Clear();
+            TextBoxIloscProduktu.Clear();
+            ComboBoxKategoria.SelectedIndex = -1;
+            CheckBoxDostepny.IsChecked = false;
+            SprawdzDaneProduktu();
+            GenerujPodglad();
+        }
+
         private void ZamykanieOkna(object sender, System.ComponentModel.CancelEventArgs e)
         {
             // to tylko wyświetli okienko ale nie zrobi nic z informacją zwrotną
@@ -86,9 +165,9 @@ namespace KatalogOkienkowy
             if (result == MessageBoxResult.No)
             {
                 e.Cancel = true; //zdarzenie zamykania okna zostaje anulowane
+
+
             }
         }
-    }
 }
-
-
+}

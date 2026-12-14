@@ -44,6 +44,7 @@
         <RowDefinition Height="Auto" />
         <RowDefinition Height="Auto" />
         <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
     </Grid.RowDefinitions>
 
     <Grid.ColumnDefinitions>
@@ -57,7 +58,8 @@
 
     <TextBox x:Name="TextBoxNazwaProduktu"
                      Grid.Row="0" Grid.Column="1"
-                     Margin="0,10"/>
+                     Margin="0,10"
+                     TextChanged="ZmianaTekstu"/>
 
     <TextBlock Grid.Row="1" Grid.Column="0"
                        Text="Cena:"
@@ -65,7 +67,8 @@
 
     <TextBox x:Name="TextBoxCenaProduktu"
                      Grid.Row="1" Grid.Column="1"
-                     Margin="0,10"/>
+                     Margin="0,10"
+                     TextChanged="ZmianaTekstu"/>
 
     <TextBlock Grid.Row="2" Grid.Column="0"
                        Text="Kategoria:"
@@ -73,7 +76,8 @@
 
     <ComboBox x:Name="ComboBoxKategoria"
                       Grid.Row="2" Grid.Column="1"
-                      Margin="0,10">
+                      Margin="0,10"
+                      SelectionChanged="NowyProduktZmianaKategorii">
 
         <ComboBoxItem Content="Procesory"/>
         <ComboBoxItem Content="Karty graficzne"/>
@@ -89,8 +93,10 @@
 
     <CheckBox x:Name="CheckBoxDostepny"
                       Grid.Row="3" Grid.Column="1"
-                      Content="Tak"
-                      Margin="0,10"/>
+                      Content="Nie"
+                      Margin="0,10"
+                      Checked="ZmianaDostepnosci"
+                      Unchecked="ZmianaDostepnosci"/>
 
     <TextBlock Grid.Row="4" Grid.Column="0"
                        Text="Ilość:"
@@ -98,13 +104,20 @@
 
     <TextBox x:Name="TextBoxIloscProduktu"
                      Grid.Row="4" Grid.Column="1"
-                     Margin="0,10"/>
+                     Margin="0,10"
+                     TextChanged="ZmianaTekstu"/>
 
     <Button x:Name="ButtonDodaj"
                     Grid.Row="5" Grid.Column="0"
                     Grid.ColumnSpan="2"
                     Content="Dodaj"
-                    Margin="0,10"/>
+                    Margin="0,10"
+                    Click="DodajProdukt"/>
+
+    <TextBlock x:Name="EtykietaPodglad"
+                       Grid.Row="6" Grid.Column="0"
+                       Grid.ColumnSpan="2"
+                       Text="Podgląd"/>
 </Grid>
 
 <StackPanel Grid.Row="2" Grid.Column="0"
